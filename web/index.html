@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#d5dfda" />
     <meta name="description" content="IT-алхимия в стиле 2nd Chance. Собери виртуального помощника." />
     <title data-en="2nd Chance — IT Alchemy">2nd Chance — IT-алхимия</title>
-    <link rel="stylesheet" href="./styles.css?v=cloth-1" />
-    <script src="./game.js?v=cloth-1" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=pages-1" />
+    <script src="./game.js?v=pages-1" defer></script>
   </head>
   <body>
     <div class="desk-backdrop" id="desk-backdrop" data-stage="0" aria-hidden="true">
@@ -85,14 +85,6 @@
       <p id="quiz-question"></p>
       <div class="quiz-options" id="quiz-options"></div>
       <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
-    </dialog>
-    <button class="dev-trigger" id="dev-trigger" type="button" aria-label="Открыть dev-режим (P)" data-en-label="Open dev mode (P)">DEV</button>
-    <dialog class="dev-dialog" id="dev-dialog" aria-labelledby="dev-title">
-      <header class="dev-header">
-        <div><h2 id="dev-title" data-en="Dev mode">Dev-режим</h2><p data-en="Select an element to add it">Нажми на элемент, чтобы добавить его</p></div>
-        <button class="dev-close" id="dev-close" type="button" aria-label="Закрыть" data-en-label="Close">×</button>
-      </header>
-      <div class="dev-elements" id="dev-elements"></div>
     </dialog>
   </body>
 </html>

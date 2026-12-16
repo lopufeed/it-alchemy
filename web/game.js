@@ -93,10 +93,6 @@
   const labInstruction = document.querySelector("#lab-instruction");
   const completionMessage = document.querySelector("#completion-message");
   const deskBackdrop = document.querySelector("#desk-backdrop");
-  const devTrigger = document.querySelector("#dev-trigger");
-  const devDialog = document.querySelector("#dev-dialog");
-  const devClose = document.querySelector("#dev-close");
-  const devElements = document.querySelector("#dev-elements");
   const sounds = {
     new: Object.assign(new Audio("./assets/open-element.wav"),{ volume: .16 }),
     repeat: Object.assign(new Audio("./assets/known-reaction.wav"),{ volume: .09 }),
@@ -321,40 +317,6 @@
     inventory.scrollTop = scrollTop;
     renderUndiscoveredElements();
     updateProgress();
-  }
-
-  function renderDevElements() {
-    devElements.replaceChildren();
-    Object.entries(elements).forEach(([rawId,element]) => {
-      const id = Number(rawId);
-      const button = document.createElement("button");
-      const icon = document.createElement("span");
-      const name = document.createElement("span");
-      const isDiscovered = discovered.has(id);
-      button.type = "button";
-      button.className = "dev-element";
-      button.disabled = isDiscovered;
-      button.setAttribute("aria-label",isDiscovered ? `${element.name}, ${localize("уже получен", "already unlocked")}` : `${localize("Получить:", "Unlock:")} ${element.name}`);
-      icon.className = "dev-element-icon";
-      icon.setAttribute("aria-hidden","true");
-      name.className = "dev-element-name";
-      name.textContent = isDiscovered ? `${element.name} ${localize("· есть", "· unlocked")}` : element.name;
-      button.append(icon,name);
-      applyElementIcon(icon,id);
-      button.addEventListener("click",() => {
-        if (discovered.has(id)) return;
-        if (id !== 11) playSound("new");
-        discovered.add(id);
-        hintUnlocked = false;
-        renderInventory();
-        renderDevElements();
-        if (id === 11) {
-          devDialog.close();
-          beginFinale();
-        }
-      });
-      devElements.append(button);
-    });
   }
 
   function renderUndiscoveredElements() {
@@ -705,7 +667,6 @@
     feedback.textContent = "";
     feedback.className = "reaction-feedback";
     renderInventory();
-    renderDevElements();
     renderSlots();
     inventory.scrollTop = 0;
     window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
@@ -714,21 +675,6 @@
   slots.forEach((button,index) => button.addEventListener("click",() => clearSlot(index)));
   restartButton.addEventListener("click",() => { playSound("click"); reset(); });
   hintButton.addEventListener("click",openQuiz);
-  devTrigger.addEventListener("click",() => {
-    playSound("click");
-    if (devDialog.open) devDialog.close();
-    else { renderDevElements(); devDialog.showModal(); }
-  });
-  devClose.addEventListener("click",() => { playSound("click"); devDialog.close(); });
-  document.addEventListener("keydown",(event) => {
-    if (event.key.toLowerCase() !== "p" || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-    const target = event.target;
-    if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
-    event.preventDefault();
-    playSound("click");
-    if (devDialog.open) devDialog.close();
-    else { renderDevElements(); devDialog.showModal(); }
-  });
   quizClose.addEventListener("click",() => { playSound("click"); quizDialog.close(); });
   renderInventory();
   renderSlots();
