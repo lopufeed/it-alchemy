@@ -1,0 +1,22 @@
+TOOLBOX SFX (FREE STARTER)
+Free Asset License (v3) - Arcade UI Forge
+
+This starter pack is FREE.
+
+You MAY:
+  - Use these sounds in any number of commercial or personal games, apps,
+    videos, streams and other original projects.
+  - Edit, pitch, layer and process them for those projects.
+  - Use them in client work, game jams and commissioned projects.
+  - Ship them (including edited versions) inside a compiled or bundled game.
+
+You MAY NOT:
+  - Resell, relicense or redistribute this pack (or a pack made mainly from
+    these files) as a standalone sound library, free or paid.
+  - Claim copyright on the original, unedited files.
+  - Mint the raw files as NFTs or similar standalone collectibles.
+
+Credit is appreciated but not required:
+  "Sound effects by Arcade UI Forge (arcadeuiforge.itch.io)"
+
+Provided as-is, without warranty of any kind.

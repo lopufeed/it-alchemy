@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#d5dfda" />
+    <meta name="description" content="IT-алхимия в стиле 2nd Chance. Собери виртуального помощника." />
+    <title data-en="2nd Chance — IT Alchemy">2nd Chance — IT-алхимия</title>
+    <link rel="stylesheet" href="./styles.css?v=cloth-1" />
+    <script src="./game.js?v=cloth-1" defer></script>
+  </head>
+  <body>
+    <div class="desk-backdrop" id="desk-backdrop" data-stage="0" aria-hidden="true">
+      <img data-stage="0" src="./assets/desk-stages/workbench-stage-0.webp?v=overhead-flatlay-2" alt="">
+      <img data-stage="1" src="./assets/desk-stages/workbench-stage-1.webp?v=overhead-flatlay-2" alt="">
+      <img data-stage="2" src="./assets/desk-stages/workbench-stage-2.webp?v=overhead-flatlay-2" alt="">
+      <img data-stage="3" src="./assets/desk-stages/workbench-stage-3.webp?v=overhead-flatlay-2" alt="">
+      <img data-stage="4" src="./assets/desk-stages/workbench-stage-4.webp?v=overhead-flatlay-2" alt="">
+      <div class="desk-props">
+        <span class="bench-chip"></span>
+        <span class="bench-led"></span>
+        <span class="bench-readout">OK</span>
+        <div class="bench-notes">
+          <span class="bench-note-circuit" data-en="✓ Board">✓ Плата</span>
+          <span class="bench-note-phone" data-en="✓ Screen">✓ Экран</span>
+          <span class="bench-note-done" data-en="Online">Связь есть</span>
+        </div>
+        <div class="prototype-phone desk-phone">
+          <span class="prototype-screen"><span data-en="Hello!">Привет!</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="game-frame">
+      <main>
+        <section class="mission-banner" aria-labelledby="page-title">
+          <h1 id="page-title" data-en="Build a virtual assistant">Собери виртуального помощника</h1>
+          <div class="goal-progress" id="progress-track" role="progressbar" aria-label="Прогресс синтеза" data-en-label="Progress toward your assistant" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><i id="progress-fill"></i></div>
+        </section>
+        <div class="book">
+        <div class="lab-sticky-marker" id="lab-sticky-marker" aria-hidden="true"></div>
+        <section class="lab" aria-label="Лабораторный стол" data-en-label="Workbench">
+          <div class="lab-topline" data-en="Lab">Лаборатория</div>
+          <p class="lab-instruction" id="lab-instruction" data-en="Choose two elements to combine">Выбери два элемента, чтобы соединить</p>
+          <div class="apparatus">
+            <div class="socket-wrap">
+              <span class="contact-traces" aria-hidden="true"><i></i><i></i></span>
+              <button class="socket socket-left" id="slot-one" type="button" aria-label="Левая колба пустая"><span class="socket-icon is-empty"></span><span class="socket-name"></span></button>
+              <span class="mix-operator" aria-hidden="true">+</span>
+              <button class="socket socket-right" id="slot-two" type="button" aria-label="Правая колба пустая"><span class="socket-icon is-empty"></span><span class="socket-name"></span></button>
+              <div class="prototype-phone lab-phone" aria-hidden="true">
+                <span class="prototype-screen"><span data-en="Hello!">Привет!</span></span>
+              </div>
+            </div>
+            <div class="reaction-feedback" id="reaction-feedback" role="status" aria-live="polite"></div>
+          </div>
+          <div class="lab-controls"><button class="hint-button" id="hint-button" type="button" hidden data-en="Take a quiz for a hint">Подсказка за вопрос</button><p class="next-reaction" id="next-reaction" hidden aria-live="polite"><strong id="next-formula"></strong></p></div>
+          <div class="creation-reveal" id="creation-reveal" hidden aria-live="polite">
+            <span class="creation-reveal-icon" id="creation-reveal-icon" aria-hidden="true"></span>
+            <b id="creation-reveal-name"></b>
+          </div>
+          <div class="completion-message" id="completion-message" hidden aria-live="polite">
+            <div class="prototype-phone completion-phone" aria-hidden="true">
+              <span class="prototype-screen"><span data-en="Hello!">Привет!</span></span>
+            </div>
+            <strong id="completion-title" data-en="Your assistant is ready">Компаньон готов</strong>
+            <button class="restart-button" id="restart-button" type="button" aria-describedby="completion-title" data-en="Play again">Ещё раз</button>
+          </div>
+        </section>
+
+        <section class="collection-panel" aria-label="Элементы" data-en-label="Elements">
+          <h2 data-en="Elements">Элементы</h2>
+          <div class="element-grid" id="inventory"></div>
+          <section class="undiscovered-panel" id="undiscovered-panel" aria-label="Элементы, которые ещё можно открыть" data-en-label="Undiscovered elements">
+            <h3><b data-en="Undiscovered">Ещё не найдено</b> <span id="undiscovered-count">0</span></h3>
+            <div class="unknown-grid" id="undiscovered-list"></div>
+          </section>
+        </section>
+        </div>
+      </main>
+    </div>
+    <dialog class="quiz-dialog" id="quiz-dialog" aria-labelledby="quiz-title">
+      <button class="quiz-close" id="quiz-close" type="button" aria-label="Закрыть" data-en-label="Close">×</button>
+      <div class="quiz-mark" aria-hidden="true">?</div>
+      <h2 id="quiz-title" data-en="Answer the question">Ответь на вопрос</h2>
+      <p id="quiz-question"></p>
+      <div class="quiz-options" id="quiz-options"></div>
+      <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+    </dialog>
+    <button class="dev-trigger" id="dev-trigger" type="button" aria-label="Открыть dev-режим (P)" data-en-label="Open dev mode (P)">DEV</button>
+    <dialog class="dev-dialog" id="dev-dialog" aria-labelledby="dev-title">
+      <header class="dev-header">
+        <div><h2 id="dev-title" data-en="Dev mode">Dev-режим</h2><p data-en="Select an element to add it">Нажми на элемент, чтобы добавить его</p></div>
+        <button class="dev-close" id="dev-close" type="button" aria-label="Закрыть" data-en-label="Close">×</button>
+      </header>
+      <div class="dev-elements" id="dev-elements"></div>
+    </dialog>
+  </body>
+</html>

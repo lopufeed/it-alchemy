@@ -1,0 +1,15 @@
+/.agents/
+/.codex/
+/skills-lock.json
+/Original Game/
+/Sounds/*
+!/Sounds/Toolbox_SFX_free-starter-v3.5/
+/Sounds/Toolbox_SFX_free-starter-v3.5/*
+!/Sounds/Toolbox_SFX_free-starter-v3.5/LICENSE.txt
+/*.wav
+/*.zip
+__pycache__/
+.env
+.env.*
+Thumbs.db
+.DS_Store
